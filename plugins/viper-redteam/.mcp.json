@@ -1,0 +1,9 @@
+{
+  "viper": {
+    "type": "sse",
+    "url": "${VIPER_MCP_SSE_URL}",
+    "headers": {
+      "X-Viper-Client": "claude-code"
+    }
+  }
+}
