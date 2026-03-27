@@ -1,47 +1,55 @@
 ---
 name: internal-recon
-description: This skill should be used when the user asks what hosts, sessions, routes, pivot paths, port forwards, or foothold coverage are currently visible in Viper. Use it to build a route-aware picture of the current environment from the active Viper MCP data surface.
+description: Use this skill when the user asks for an environment-wide Viper picture across multiple hosts, sessions, routes, pivot paths, or port forwards; asks what can reach what; or wants current foothold coverage before the next move. Do not use it for single-session inspection, deep analysis, formal reporting, or MSF module planning.
 ---
 
 # Internal Recon
 
 ## Goal
 
-Build a current operational picture from the Viper MCP server before suggesting movement or execution.
+把当前 Viper 可见的 host、session、route、port forward 组织成简洁的环境态势图。
 
 ## Use This Skill When
 
-- The user asks what hosts or sessions are currently available.
-- The user asks whether a route, pivot path, or port forward already exists for a target.
-- The user wants a quick picture of current foothold coverage.
-- The user wants a route-aware targeting view before choosing the next operation.
+- 用户想知道当前有哪些主机、会话、路由或转发
+- 用户想判断某个目标是否已可达
+- 用户想先看清当前 foothold coverage 再决定下一步
+- 用户想知道缺的是什么信息，而不是立刻执行动作
+
+## Do Not Use This Skill When
+
+- 用户要在某个 session 里执行命令
+- 用户要做正式分析判断或优先级评估
+- 用户要规划或检查 MSF 模块路径
 
 ## Preferred Tool Order
 
 1. `list_host`
 2. `list_session`
 3. `list_route`
-4. `query_route_by_ipaddress` for a specific target
-5. `query_port_forward_config` when the route depends on forwarding
-6. `get_host_info` or `get_session_info` for deeper inspection
+4. `query_route_by_ipaddress` 用于具体目标
+5. `query_port_forward_config` 用于转发依赖
+6. `get_host_info` / `get_session_info` 用于补充关键对象
 
 ## Working Pattern
 
-1. Establish current hosts and sessions.
-2. Correlate sessions to reachable routes.
-3. Identify missing route context before proposing actions.
-4. Summarize only what is visible through the current server state.
+1. 先建立 host / session / route 基线
+2. 关联 session 与 route，区分已确认和仅可推测的 reachability
+3. 对具体目标补查 route 或转发依赖
+4. 明确指出当前信息缺口
+5. 给出面向下一步操作的简短建议
 
-## Reporting Format
+## Output Format
 
-- Known hosts
+- Confirmed hosts
 - Active sessions
 - Route coverage
-- Port-forward dependencies
-- Gaps that block the next operation
+- Forwarding dependencies
+- Gaps / blockers
+- Recommended next check
 
 ## Constraints
 
-- Do not assume network reachability that is not shown by hosts, routes, or session context.
-- Do not jump directly to Metasploit execution if recon is incomplete.
-- Do not reference tools that are not currently registered by the server.
+- 不要假设未显示的可达性
+- 侦察不完整时不要直接跳到执行
+- 只引用当前实际可见的 MCP 工具

@@ -1,12 +1,12 @@
 # viper-redteam
 
-`viper-redteam` is a Claude Code plugin for internal red team assessment and threat simulation against a remote Viper MCP server.
+`viper-redteam` is a Claude Code plugin for authorized internal red team assessment and threat simulation through a remote Viper MCP server.
 
 ## What This Plugin Adds
 
 - a remote SSE MCP connection template for Viper
-- four workflow skills aligned to the current public tool surface
-- two agents for multi-step operational work
+- three workflow skills for recon, session use, and MSF workflow
+- three agents for multi-step operations, analysis, and reporting
 
 ## Connection Model
 
@@ -24,15 +24,24 @@ http://your_server_ip:8000/<uuid>/sse
 
 ## Included Skills
 
-- `internal-recon`
-- `session-operations`
-- `threat-simulation`
-- `reporting`
+- `internal-recon` — build the current host/session/route picture
+- `session-operations` — inspect and use an existing session with minimal scope
+- `msf-workflow` — follow the MSF module review and execution-readiness workflow
 
 ## Included Agents
 
-- `redteam-operator`
-- `threat-simulation-planner`
+- `redteam-operator` — coordinate multi-step Viper tasks across hosts, sessions, routes, and evidence
+- `intelligence-analyst` — interpret current environment state and suggest the next useful validation step
+- `engagement-reporter` — generate structured assessment summaries and formal reporting
+
+## Quick Routing
+
+- Need a current environment picture? Use `internal-recon`
+- Need to inspect or use a session? Use `session-operations`
+- Need MSF module review or execution readiness? Use `msf-workflow`
+- Need a multi-step operational workflow? Use `redteam-operator`
+- Need deeper analysis and prioritization? Use `intelligence-analyst`
+- Need a structured report or handoff? Use `engagement-reporter`
 
 ## Plugin Files
 
@@ -43,4 +52,4 @@ http://your_server_ip:8000/<uuid>/sse
 
 ## Repository Guidance
 
-For the full repository-level installation flow, architecture boundary, marketplace structure, and troubleshooting guidance, use the root `README.md`.
+For the full repository-level installation flow, marketplace structure, and repository guidance, use the root `README.md`.
