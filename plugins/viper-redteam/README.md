@@ -22,6 +22,45 @@ Example:
 http://your_server_ip:8000/<uuid>/sse
 ```
 
+## MCP Configuration
+
+The plugin reads the Viper SSE endpoint from `plugins/viper-redteam/.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "viper": {
+      "type": "sse",
+      "url": "${VIPER_MCP_SSE_URL}"
+    }
+  }
+}
+```
+
+Set `VIPER_MCP_SSE_URL` before starting Claude Code.
+
+Example:
+
+### bash
+
+```bash
+export VIPER_MCP_SSE_URL="http://your_server_ip:8000/<uuid>/sse"
+claude
+```
+
+### PowerShell
+
+```powershell
+$env:VIPER_MCP_SSE_URL="http://your_server_ip:8000/<uuid>/sse"
+claude
+```
+
+Notes:
+
+- The value must be the full SSE endpoint, usually ending with `/sse`
+- Changing the variable after Claude Code has already started usually will not affect the current session
+- If the value changes, restart Claude Code and reconnect
+
 ## Included Skills
 
 - `internal-recon` — build the current host/session/route picture
