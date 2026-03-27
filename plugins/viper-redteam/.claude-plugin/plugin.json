@@ -1,18 +1,5 @@
 {
   "name": "viper-redteam",
   "version": "0.1.0",
-  "description": "Internal red team assessment and threat simulation workflows for a remote Viper MCP server.",
-  "author": {
-    "name": "Viper"
-  },
-  "keywords": [
-    "redteam",
-    "security",
-    "metasploit",
-    "mcp",
-    "viper"
-  ],
-  "agents": "./agents",
-  "skills": "./skills",
-  "mcpServers": "./.mcp.json"
+  "description": "Internal red team assessment and threat simulation workflows for a remote Viper MCP server."
 }

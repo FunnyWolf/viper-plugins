@@ -1,32 +1,15 @@
 {
-  "name": "viperpython-marketplace",
-  "version": "0.1.0",
+  "name": "viper-marketplace",
+  "owner": {
+    "name": "Funnywolf"
+  },
   "plugins": [
     {
       "name": "viper-redteam",
-      "version": "0.1.0",
-      "path": "./plugins/viper-redteam",
+      "source": "./plugins/viper-redteam",
       "description": "Internal red team assessment and threat simulation workflows for a remote Viper MCP server.",
-      "keywords": [
-        "redteam",
-        "security",
-        "metasploit",
-        "mcp",
-        "viper"
-      ],
-      "mcpServers": [
-        "viper"
-      ],
-      "skills": [
-        "internal-recon",
-        "session-operations",
-        "threat-simulation",
-        "reporting"
-      ],
-      "agents": [
-        "redteam-operator",
-        "threat-simulation-planner"
-      ]
+      "category": "cybersecurity",
+      "homepage": "https://github.com/FunnyWolf/viper-plugins/tree/master/plugins/viper-redteam"
     }
   ]
 }
